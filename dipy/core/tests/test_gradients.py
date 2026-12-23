@@ -911,6 +911,10 @@ def test_reorient_fsl_bvecs(rng):
     npt.assert_allclose(world[0], world[1], atol=1e-12)
     npt.assert_array_equal(reorient_fsl_bvecs(fsl_bvecs, las), original)
     npt.assert_array_equal(fsl_bvecs, original)
+    npt.assert_array_equal(
+        reorient_fsl_bvecs(fsl_bvecs.tolist(), ras.tolist()),
+        reorient_fsl_bvecs(fsl_bvecs, ras),
+    )
 
     npt.assert_raises(ValueError, reorient_fsl_bvecs, fsl_bvecs.T, ras)
     npt.assert_raises(ValueError, reorient_fsl_bvecs, fsl_bvecs, ras[:3, :3])

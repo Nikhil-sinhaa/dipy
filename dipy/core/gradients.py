@@ -1327,9 +1327,10 @@ def reorient_fsl_bvecs(bvecs, affine):
         B-vectors in the voxel frame.
     """
     bvecs = np.array(bvecs)
+    affine = np.asarray(affine)
     if bvecs.ndim != 2 or bvecs.shape[1] != 3:
         raise ValueError("bvecs must be a (N, 3) array")
-    if np.shape(affine) != (4, 4):
+    if affine.shape != (4, 4):
         raise ValueError("affine must be a (4, 4) array")
 
     if np.linalg.det(affine[:3, :3]) > 0:
